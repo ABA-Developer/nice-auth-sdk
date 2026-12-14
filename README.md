@@ -48,7 +48,8 @@ if err != nil {
 }
 go c.Run(ctx) // renew the tokens in use
 
-hc, err := c.HTTPClient(credentials.Key{Audience: "nadi"}, "https://nadi.example.com")
+// Project is required for a Service Account: NICE refuses a token without it (invalid_scope).
+hc, err := c.HTTPClient(credentials.Key{Audience: "nadi", Project: "prj_..."}, "https://nadi.example.com")
 if err != nil {
 	log.Fatal(err)
 }
@@ -56,6 +57,8 @@ resp, err := hc.Get("https://nadi.example.com/devices")
 ```
 
 The client of `HTTPClient` sends the token to the named service address only. A request or a redirect to another host fails with `ErrForeignHost`.
+
+A Service Account belongs to an organization, not to a project, so `Key.Project` (`prj_...`) is required on every key of a Service Account. NICE issues the token for that project only and refuses it (`invalid_scope`) when the service is not active there or the project is archived. `NewFromEnv` does not read a project: set it on each key.
 
 ## A service that receives tokens
 

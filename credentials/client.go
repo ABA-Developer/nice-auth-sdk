@@ -22,7 +22,8 @@ type Key struct {
 	Subject string
 	// Audience is the slug of the service; empty asks for the platform token that opens the NICE API.
 	Audience string
-	// Project is the ID of the project (prj_...); empty for the platform audience.
+	// Project is the ID of the project (prj_...); empty for the platform audience. A Service Account requires it:
+	// NICE refuses its token for a service without a project.
 	Project string
 	// Org is the organization (org_...) of the token. For a Client acting for a user, a set Org is named in
 	// every refresh of this key (nice:org), so the grant moves to it; empty keeps the organization the refresh

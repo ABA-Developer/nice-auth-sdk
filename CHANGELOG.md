@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- A Service Account needs `Key.Project` on every key: NICE moved Service Accounts to the organization and refuses a token of a Service Account that names no project (`invalid_scope`). The README and the comment of `Key.Project` say so. No code path changed.
+
 ## v0.2.6
 
 ### Added

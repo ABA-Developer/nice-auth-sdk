@@ -121,6 +121,8 @@ req, _ := http.NewRequestWithContext(ctx, http.MethodGet, "https://inventaris.ex
 resp, err := x.DoAs(ctx, userToken, credentials.Key{Audience: "inventaris"}, req)
 ```
 
+`ClientID` names an OAuth client that belongs to one SharedService. The client is created under that service, in the console on the service's Shared Service page (tab **OAuth client**) or with `POST /api/v1/shared-services/{slug}/clients`. Its owners, holders of `nice.platform.services.publish` for that service, and the holders of `nice.platform.catalog.manage` may manage it. No project is involved.
+
 ## Choosing an organization and a project
 
 A token for a service names one organization and one project. Before the user has picked them, the backend lists where the user may work with `ExchangeClient.Contexts`. It exchanges a user token for a delegated token of the NICE API (`Key{Audience: "nice"}`), reads every page of `GET /api/v1/me/contexts`, and returns the organizations in the order NICE gives them, each with its projects and the services the user may use in each.
